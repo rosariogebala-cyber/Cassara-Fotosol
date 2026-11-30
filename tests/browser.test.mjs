@@ -31,7 +31,7 @@ after(async () => {
   server?.kill();
 });
 
-for (const width of [320, 375, 768, 1024, 1440]) {
+for (const width of [320, 375, 390, 768, 1024, 1440]) {
   test(`responsive ${width}px: navegación, filtro y accesibilidad crítica`, async () => {
     const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
@@ -84,12 +84,28 @@ test('video de campaña se carga al acercarse y conserva interacción', async ()
     await page.goto(base, { waitUntil: 'domcontentloaded' });
     const video = page.locator('#campaign-video');
     assert.equal(await video.getAttribute('src'), null, 'El MP4 no debe tener src inicial');
+    assert.equal(await video.getAttribute('poster'), null, 'El póster no debe descargarse en la carga inicial');
     assert.equal(await video.getAttribute('preload'), 'none');
     await video.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => Boolean(document.querySelector('#campaign-video')?.getAttribute('src')));
     assert.ok((await video.getAttribute('src')).endsWith('campana-fotosol-100g.mp4'));
+    assert.ok((await video.getAttribute('poster') || '').endsWith('campana-poster.jpg'));
     const sound = page.locator('#campaign-sound');
     await sound.click();
     assert.equal(await sound.getAttribute('aria-pressed'), 'true');
+  } finally { await context.close(); }
+});
+
+test('el menú móvil anuncia cierre y mueve el foco al primer enlace', async () => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  try {
+    await page.goto(base, { waitUntil: 'domcontentloaded' });
+    const toggler = page.locator('.navbar-toggler');
+    await toggler.click();
+    await page.waitForFunction(() => document.querySelector('.navbar-toggler')?.getAttribute('aria-label') === 'Cerrar menú');
+    assert.equal(await toggler.getAttribute('aria-expanded'), 'true');
+    assert.equal(await toggler.getAttribute('aria-label'), 'Cerrar menú');
+    assert.equal(await page.evaluate(() => document.activeElement?.textContent?.replace(/\s+/g, ' ').trim()), 'Ultra 50+');
   } finally { await context.close(); }
 });

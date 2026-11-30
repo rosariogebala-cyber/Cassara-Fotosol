@@ -84,3 +84,39 @@ Una corrección de JavaScript implementada. No hay evidencia suficiente para dec
 - Lighthouse Mobile etapa 2 (corrida anterior #44771738799): Performance **79** vs **84** anterior, LCP **5,3 s** vs **4,3 s** anterior, FCP **1,8 s** vs **2,0 s**, TBT **50 ms** vs **60 ms**. Desktop Performance **99** vs **100** anterior. Accesibilidad, SEO y buenas prácticas: **100**.
 - Comparación automatizada de capturas full-page a 320, 375, 768, 1024 y 1440 px contra la versión anterior: **idénticas dimensiones** en los cinco casos; diferencias de píxeles >20 por canal inferiores al **0,03 %**, concentradas en una zona pequeña. No se detectan cambios visuales generalizados en estas capturas (tomadas con movimiento reducido).
 - **Decisión:** mantener PR #2 como borrador y no fusionar a main: la mejora de video/CSS no se tradujo en mejor LCP móvil en la medición disponible. Falta inspección visual humana con animaciones activadas y verificación de comportamiento del video en dispositivos reales.
+
+## Auditoría 30/11/2026 — rama `qa/auditoria-optimizacion`
+
+Medición local contra `http://127.0.0.1:8765/` con Lighthouse adjunto a Chrome nativo, una corrida por perfil. No es la mediana de tres corridas de GitHub Actions ni datos de campo. HTML: Nu HTML Checker 26.11.28, 0 mensajes, antes y después. axe-core (WCAG 2.0/2.1/2.2 A y AA) en 320, 375, 390, 768, 1024 y 1440 px: 0 violaciones serias o críticas después de las correcciones. INP de campo no está disponible en esta corrida de laboratorio.
+
+### Hallazgos
+
+| Prioridad | Archivo | Problema | Impacto | Acción |
+| --- | --- | --- | --- | --- |
+| Alta | `index.html` fuentes | CSS de Google Fonts bloqueaba el render y sumaba una conexión de terceros. | FCP móvil y dependencia externa. | Fuentes ya presentes en `/fonts` servidas con `@font-face` y `font-display: swap`. |
+| Alta | `index.html` video | El póster JPG (147 KB) se pedía en la carga inicial y competía con el hero. | Peso inicial en mobile. | `data-poster`: se aplica al acercarse a la sección. |
+| Alta | `images/video/campana-fotosol-100g.mp4` | El archivo tiene pista de audio AAC y no hay archivo de subtítulos. | WCAG 1.2.2 si el audio tiene diálogo. | Pendiente: hace falta el texto real del video. No se inventó un VTT. |
+| Media | scripts de jsDelivr | Bootstrap 5.3.3 y GSAP 3.12.5 sin integridad, desde un CDN. | Cadena de suministro. | Mismas versiones en `js/vendor/`. |
+| Media | menú, `js/main.js` | Al abrir, el botón seguía diciendo «Abrir menú» y el foco no entraba al menú. | Teclado y lector de pantalla. | Pasa a «Cerrar menú» y enfoca el primer enlace. |
+| Baja | `html` / `body` | En 320 px el documento medía 1–4 px más que el viewport (marquee y anillos decorativos). | Desborde horizontal. | `overflow-x: clip` en `html` y `body`. El header sigue `sticky`. |
+| Baja | `sitemap.xml` | `lastmod` seguía en 2026-11-17. | Señal de actualización. | Actualizado a 2026-11-30. |
+| Baja | `css/bootstrap.min.css` | Lighthouse estimó 16 KB de CSS sin usar. | Ahorro chico. | No se recortó: el subconjunto ya es el de la etapa anterior y recortarlo puede romper una clase. |
+
+### Lighthouse local, antes → después
+
+| | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile antes | 86 | 100 | 100 | 100 | 2,07 s | 3,83 s | 73 ms | 0,0001 | 2,12 s |
+| Mobile después | 84 | 100 | 100 | 100 | 1,50 s | 4,43 s | 0 ms | 0,0001 | 1,85 s |
+| Desktop antes | 100 | 100 | 100 | 100 | 0,49 s | 0,49 s | 0 ms | 0,0053 | 0,52 s |
+| Desktop después | 100 | 100 | 100 | 100 | 0,53 s | 0,53 s | 0 ms | 0,0055 | 0,53 s |
+
+El LCP móvil simulado no bajó de 2,5 s. En el desglose observado, la demora de render del hero pasó de 233 ms a 80 ms y desapareció el CSS de Google Fonts de los recursos bloqueantes (quedan `bootstrap.min.css` y `styles.css`, ahorro estimado 460 ms). El objetivo de Performance 90–100 en mobile no se alcanza con esta medición. No se inlineó el CSS crítico para no arriesgar un salto visual.
+
+### Pruebas
+
+- `node --test tests/static.test.mjs`: 9/9.
+- `node --test tests/browser.test.mjs`: 8/8, incluidos 390 px, axe, póster diferido, sonido y menú móvil.
+- `node --check` de `js/main.js` y `js/analytics.js`.
+- Consola sin errores de página y sin respuestas 4xx en los seis anchos.
+- No se fusiona a `main` ni se publica en `gh-pages` hasta aprobación.

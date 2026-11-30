@@ -31,6 +31,15 @@ test('el efecto typewriter se activa al ser parcialmente visible', () => {
   assert.match(js, /threshold: 0\.25/);
 });
 
+test('la primera pintura no depende de Google Fonts ni de un CDN de scripts', () => {
+  assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/);
+  assert.match(html, /js\/vendor\/bootstrap\.bundle\.min\.js/);
+  assert.match(html, /js\/vendor\/gsap\.min\.js/);
+  assert.match(html, /js\/vendor\/ScrollTrigger\.min\.js/);
+  assert.match(css, /font-family:"DM Sans"/);
+  assert.match(html, /data-poster="images\/video\/campana-poster\.jpg"/);
+  assert.doesNotMatch(html, /\sposter=/);
+});
 test('filtros de productos utilizan botones nativos con estado presionado', () => {
   assert.match(html, /class="family-tabs reveal" role="group"/);
   assert.equal((html.match(/class="family-tab[^"]*"[^>]*aria-pressed=/g) || []).length, 3);

@@ -7,3 +7,7 @@ _old/
 *.psd
 *.ai
 versiones/
+node_modules/
+qa-reports/
+qa-screenshots/
+node_modules

@@ -1,5 +1,10 @@
 /* Fotosol · Laboratorio Cassará — estilos de la landing (index.html).
-   Requiere Bootstrap 5.3 (CDN). Imágenes en /images. */
+   Bootstrap 5.3 local (css/bootstrap.min.css). Imágenes en /images.
+   DM Sans, Manrope y JetBrains Mono están en /fonts para no bloquear el render con Google Fonts. */
+
+@font-face{font-family:"DM Sans";src:url("../fonts/dm-sans-var.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:Manrope;src:url("../fonts/manrope-var.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains-mono-var.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
 
 :root{
   --navy:#04244b;--navy-2:#073c78;--blue:#0665b6;--sky:#e6f4fd;--sky-2:#cfe9fa;
@@ -9,8 +14,8 @@
   --mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:110px;overflow-x:clip}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.brand{font-family:Manrope,sans-serif}
 h1,h2,h3{text-wrap:balance}
 p,li{text-wrap:pretty}
