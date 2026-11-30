@@ -1,7 +1,12 @@
 (() => {
   'use strict';
   const header = document.getElementById('site-header');
-  const updateHeader = () => header?.classList.toggle('scrolled', window.scrollY > 20);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let headerFrame = 0;
+  const updateHeader = () => {
+    cancelAnimationFrame(headerFrame);
+    headerFrame = requestAnimationFrame(() => header?.classList.toggle('scrolled', window.scrollY > 20));
+  };
   window.addEventListener('scroll', updateHeader, { passive: true });
   updateHeader();
 
@@ -35,7 +40,6 @@
 
   // Carrusel de productos: flechas, arrastre, teclado, filtro por familia y barra de progreso
   const track = document.getElementById('product-track');
-  const reducedMotionC = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (track) {
     const section = track.closest('.lineup');
     const slides = [...track.querySelectorAll('.pc-slide')];
@@ -57,7 +61,7 @@
       const pos = positions();
       if (!pos.length) return;
       const idx = Math.max(0, Math.min(pos.length - 1, i));
-      track.scrollTo({ left: Math.min(pos[idx], maxScroll()), behavior: reducedMotionC ? 'auto' : 'smooth' });
+      track.scrollTo({ left: Math.min(pos[idx], maxScroll()), behavior: reducedMotion ? 'auto' : 'smooth' });
     };
     let raf = 0;
     const update = () => {
@@ -89,7 +93,7 @@
       });
       slides.forEach(sl => { sl.hidden = !(fam === 'all' || sl.dataset.family === fam); });
       track.scrollTo({ left: 0, behavior: 'auto' });
-      if (window.gsap && !reducedMotionC) gsap.fromTo(visibleSlides(), { opacity: 0 }, { opacity: 1, stagger: .06, duration: .45, ease: 'power2.out', clearProps: 'opacity' });
+      if (window.gsap && !reducedMotion) gsap.fromTo(visibleSlides(), { opacity: 0 }, { opacity: 1, stagger: .06, duration: .45, ease: 'power2.out', clearProps: 'opacity' });
       update();
     }));
 
@@ -152,7 +156,6 @@
   document.querySelectorAll('[data-count]').forEach(el => {
     el.textContent = document.querySelectorAll('.pc-slide[data-family="' + el.dataset.count + '"]').length || '';
   });
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Video de campaña: botón de sonido + pausa si el usuario prefiere menos movimiento
   const campaignVideo = document.getElementById('campaign-video');
@@ -188,6 +191,8 @@
     };
     if (reducedMotion) {
       campaignVideo.controls = true;
+      campaignVideo.removeAttribute('autoplay');
+      campaignVideo.pause();
       // La persona decide cuándo cargar/reproducir el video.
       campaignVideo.addEventListener('pointerdown', loadCampaign, { once: true });
       campaignVideo.addEventListener('keydown', loadCampaign, { once: true });
@@ -235,7 +240,6 @@
       typeEls.forEach(el => tio.observe(el));
     } else typeEls.forEach(typeWord);
   }
-  if (reducedMotion && campaignVideo) { campaignVideo.removeAttribute('autoplay'); campaignVideo.pause(); campaignVideo.controls = true; }
   if (reducedMotion || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
