@@ -2,9 +2,9 @@
    Bootstrap 5.3 local (css/bootstrap.min.css). Imágenes en /images.
    DM Sans, Manrope y JetBrains Mono están en /fonts para no bloquear el render con Google Fonts. */
 
-@font-face{font-family:"DM Sans";src:url("../fonts/dm-sans-var.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
-@font-face{font-family:Manrope;src:url("../fonts/manrope-var.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
-@font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains-mono-var.woff2") format("woff2");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("../fonts/dm-sans-var.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:Manrope;src:url("../fonts/manrope-800.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../fonts/jetbrains-mono-var.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 
 :root{
   --navy:#04244b;--navy-2:#073c78;--blue:#0665b6;--sky:#e6f4fd;--sky-2:#cfe9fa;
@@ -492,10 +492,7 @@ a.pc-media{text-decoration:none;color:inherit;min-width:0;max-width:100%}
 
 /* Tipografía de títulos: Geogrotesque (la del packaging Fotosol), interletrado abierto.
    Para volver a Manrope, borrar este bloque. */
-@font-face{font-family:"Geogrotesque";src:url(../fonts/geogrotesque-Rg.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Geogrotesque";src:url(../fonts/geogrotesque-Md.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"Geogrotesque";src:url(../fonts/geogrotesque-Sb.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
-@font-face{font-family:"Geogrotesque";src:url(../fonts/geogrotesque-Bd.woff2) format("woff2");font-weight:700 800;font-style:normal;font-display:swap}
 :root{--display:"Geogrotesque",Manrope,sans-serif;--track-xl:.01em;--track-lg:.015em;--track-md:.02em}
 h1,h2,h3,.pedestal-badge strong,.plano-wordmark,.plano-spectrum li,.plano-fps,.plano-synergy-row strong,.closing-family strong,.ultra-panel .ultra-claim,.ultra-spec dt{font-family:var(--display)}
 h1,.hero-headline h1{font-weight:600;letter-spacing:var(--track-xl);line-height:1.04}

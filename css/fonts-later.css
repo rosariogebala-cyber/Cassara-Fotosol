@@ -1,0 +1,5 @@
+/* Pesos de Geogrotesque que no entran en la primera pantalla.
+   Se piden después del LCP para no alargar esa cadena. */
+@font-face{font-family:"Geogrotesque";src:url(../fonts/geogrotesque-Rg.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Geogrotesque";src:url(../fonts/geogrotesque-Md.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Geogrotesque";src:url(../fonts/geogrotesque-Bd.woff2) format("woff2");font-weight:700 800;font-style:normal;font-display:swap}

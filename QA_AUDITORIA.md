@@ -111,7 +111,39 @@ Medición local contra `http://127.0.0.1:8765/` con Lighthouse adjunto a Chrome 
 | Desktop antes | 100 | 100 | 100 | 100 | 0,49 s | 0,49 s | 0 ms | 0,0053 | 0,52 s |
 | Desktop después | 100 | 100 | 100 | 100 | 0,53 s | 0,53 s | 0 ms | 0,0055 | 0,53 s |
 
-El LCP móvil simulado no bajó de 2,5 s. En el desglose observado, la demora de render del hero pasó de 233 ms a 80 ms y desapareció el CSS de Google Fonts de los recursos bloqueantes (quedan `bootstrap.min.css` y `styles.css`, ahorro estimado 460 ms). El objetivo de Performance 90–100 en mobile no se alcanza con esta medición. No se inlineó el CSS crítico para no arriesgar un salto visual.
+El LCP móvil simulado no bajó de 2,5 s en esa corrida. En el desglose observado, la demora de render del hero pasó de 233 ms a 80 ms y desapareció el CSS de Google Fonts de los recursos bloqueantes (quedan `bootstrap.min.css` y `styles.css`, ahorro estimado 460 ms). El objetivo de Performance 90–100 en mobile no se alcanza con esa medición sin compresión. No se inlineó el CSS crítico para no arriesgar un salto visual.
+
+## Corrección del 30/11, segunda pasada
+
+La corrida de 4,43 s usó `python -m http.server`, que no comprime. GitHub Pages sí comprime HTML, CSS y JS. Se repitió Lighthouse con el mismo método (`simulate`, mobile 412×823) contra un servidor local con gzip.
+
+El LCP simulado lo marca el recurso más lento que ya se pidió antes de la primera pintura, no solo la foto del hero. En esa cadena mandaba DM Sans (63 KB) junto con el resto de las fuentes.
+
+Cambios, sin tocar colores, textos ni la animación:
+
+- Las cuatro fotos de activos (`activo-*.webp`) pasan a `loading="lazy"`. Están fuera de la primera pantalla y ya no salen en la ráfaga inicial.
+- DM Sans queda en pesos 400–800 y tamaño óptico 12–24 (28 KB). JetBrains Mono queda en pesos 400–700 (30 KB). Manrope del wordmark queda en el peso 800 (14 KB).
+- Geogrotesque semibold sigue en la primera pintura (títulos). Regular, medium y bold se piden en `css/fonts-later.css` después del evento LCP. El claim de Ultra (peso 500) y los FPS de Plano (peso 800) siguen resolviendo a Geogrotesque una vez cargado ese CSS.
+
+### Lighthouse local con gzip, dos corridas móviles y una de escritorio
+
+| | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Mobile, corrida 1 | 98 | 100 | 100 | 100 | 1,44 s | 2,26 s | 16 ms | 0 | 1,63 s |
+| Mobile, corrida 2 | 99 | 100 | 100 | 100 | 0,90 s | 2,10 s | 6 ms | 0,0001 | 1,30 s |
+| Desktop | 100 | 100 | 100 | 100 | 0,37 s | 0,37 s | 0 ms | 0,0056 | 0,41 s |
+
+LCP móvil simulado: 2,26 s y 2,10 s, los dos por debajo de 2,5 s. Performance 98 y 99. No es una mediana de tres corridas ni una medición del sitio publicado. INP de campo sigue sin dato.
+
+### Sigue pendiente
+
+- Subtítulos del video de campaña. El archivo tiene audio AAC. No se pudo transcribir en este entorno y no se inventó el texto.
+- Licencia de Geogrotesque: la familia va en el sitio y no hay archivo OFL junto a los woff2. No se quitó la tipografía de marca.
+
+### Pruebas de esta pasada
+
+- `node --test tests/static.test.mjs tests/browser.test.mjs`: 18/18 (10 estáticas y 8 de navegador). axe en los seis anchos, 0 violaciones serias o críticas. El póster del video sigue diferido y el menú móvil sigue anunciando el cierre.
+- Nu HTML Checker 26.11.28: 0 mensajes.
 
 ### Pruebas
 

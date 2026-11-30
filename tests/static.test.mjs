@@ -31,6 +31,9 @@ test('el efecto typewriter se activa al ser parcialmente visible', () => {
   assert.match(js, /threshold: 0\.25/);
 });
 
+test('las fotos de los activos no salen en la carga inicial', () => {
+  assert.equal((html.match(/class="ingredient-orb-img"[^>]*loading="lazy"/g) || []).length, 4);
+});
 test('la primera pintura no depende de Google Fonts ni de un CDN de scripts', () => {
   assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net/);
   assert.match(html, /js\/vendor\/bootstrap\.bundle\.min\.js/);
