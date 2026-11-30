@@ -37,12 +37,8 @@
   <link rel="manifest" href="site.webmanifest">
 
   <!-- Rendimiento -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preload" href="images/hero-mujer-aplicando-crema-800.webp" as="image" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
   <link rel="preload" href="images/hero-mujer-aplicando-crema.webp" as="image" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link href="css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 
@@ -243,7 +239,7 @@
 <main id="contenido">
   <!-- 01 · INICIO -->
   <section class="hero hero-editorial" id="inicio" data-seccion="Inicio" aria-labelledby="hero-title">
-    <img class="hero-still" src="images/hero-mujer-aplicando-crema.webp" srcset="images/hero-mujer-aplicando-crema-800.webp 800w, images/hero-mujer-aplicando-crema.webp 1671w" sizes="(max-width: 767px) 100vw, 1671px" width="1671" height="941" alt="Mujer aplicándose crema facial" fetchpriority="high" decoding="async">
+    <img class="hero-still" src="images/hero-mujer-aplicando-crema.webp" srcset="images/hero-mujer-aplicando-crema-800.webp 800w, images/hero-mujer-aplicando-crema-1200.webp 1200w, images/hero-mujer-aplicando-crema.webp 1671w" sizes="100vw" width="1671" height="941" alt="Mujer aplicándose crema facial" fetchpriority="high">
 
     <div class="container-xl hero-stage">
       <div class="hero-copy">
@@ -335,7 +331,7 @@
         <div class="campaign-stage reveal">
           <div class="campaign-sun" aria-hidden="true"></div>
           <div class="campaign-video-frame">
-            <video id="campaign-video" data-src="images/video/campana-fotosol-100g.mp4" poster="images/video/campana-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Video de campaña Fotosol Ultra 50+ nueva presentación x 100 g"></video>
+            <video id="campaign-video" data-src="images/video/campana-fotosol-100g.mp4" data-poster="images/video/campana-poster.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Video de campaña Fotosol Ultra 50+ nueva presentación x 100 g"></video>
             <button class="campaign-sound" id="campaign-sound" type="button" aria-pressed="false" aria-label="Activar sonido del video">
               <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>
               <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
@@ -508,7 +504,7 @@
                 data-desc="Refuerza la barrera cutánea y equilibra el sebo."
                 aria-pressed="true">
                 <span class="ing-index">01</span>
-                <span class="ingredient-orb"><img class="ingredient-orb-img" src="images/activo-niacinamida.webp" alt="" width="68" height="68"></span>
+                <span class="ingredient-orb"><img class="ingredient-orb-img" src="images/activo-niacinamida.webp" alt="" width="68" height="68" loading="lazy" decoding="async"></span>
                 <span class="ing-text">
                   <span class="ing-title-row">
                     <strong>Niacinamida&nbsp;4%</strong>
@@ -526,7 +522,7 @@
                 data-desc="De bajo peso molecular. Hidratación profunda y prolongada; mejora la elasticidad."
                 aria-pressed="false">
                 <span class="ing-index">02</span>
-                <span class="ingredient-orb"><img class="ingredient-orb-img" src="images/activo-hialuronico.webp" alt="" width="68" height="68"></span>
+                <span class="ingredient-orb"><img class="ingredient-orb-img" src="images/activo-hialuronico.webp" alt="" width="68" height="68" loading="lazy" decoding="async"></span>
                 <span class="ing-text">
                   <span class="ing-title-row">
                     <strong>Ácido Hialurónico&nbsp;Hysilk®</strong>
@@ -544,7 +540,7 @@
                 data-desc="Acción antioxidante y protección celular."
                 aria-pressed="false">
                 <span class="ing-index">03</span>
-                <span class="ingredient-orb"><img class="ingredient-orb-img" src="images/activo-vitamina-e.webp" alt="" width="68" height="68"></span>
+                <span class="ingredient-orb"><img class="ingredient-orb-img" src="images/activo-vitamina-e.webp" alt="" width="68" height="68" loading="lazy" decoding="async"></span>
                 <span class="ing-text">
                   <span class="ing-title-row">
                     <strong>Vitamina&nbsp;E</strong>
@@ -562,7 +558,7 @@
                 data-desc="Textura sérum liviana y rápida absorción."
                 aria-pressed="false">
                 <span class="ing-index">04</span>
-                <span class="ingredient-orb"><img class="ingredient-orb-img" src="images/activo-siliconas.webp" alt="" width="68" height="68"></span>
+                <span class="ingredient-orb"><img class="ingredient-orb-img" src="images/activo-siliconas.webp" alt="" width="68" height="68" loading="lazy" decoding="async"></span>
                 <span class="ing-text">
                   <span class="ing-title-row">
                     <strong>Siliconas y&nbsp;emolientes</strong>
@@ -861,9 +857,34 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script>
+(function () {
+  var done = false;
+  function loadLaterFonts() {
+    if (done) return;
+    done = true;
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'css/fonts-later.css';
+    document.head.appendChild(link);
+  }
+  try {
+    var observer = new PerformanceObserver(function (list) {
+      if (!list.getEntries().length) return;
+      observer.disconnect();
+      loadLaterFonts();
+    });
+    observer.observe({ type: 'largest-contentful-paint', buffered: true });
+  } catch (e) {
+    loadLaterFonts();
+  }
+  setTimeout(loadLaterFonts, 2000);
+})();
+</script>
+<noscript><link rel="stylesheet" href="css/fonts-later.css"></noscript>
+<script src="js/vendor/bootstrap.bundle.min.js" defer></script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/main.js" defer></script>
 <!-- Consentimiento de cookies (Google Analytics). Solo aparece si hay un ID de GA4 configurado en js/analytics.js -->
 <div class="consent" id="consent" role="dialog" aria-live="polite" aria-labelledby="consent-title" hidden>
