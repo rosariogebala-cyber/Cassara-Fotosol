@@ -110,6 +110,7 @@
 
     // Arrastre con mouse (en touch se usa el scroll nativo)
     let startX = 0, startScroll = 0, dragging = false, moved = false;
+    let userMoved = false;
     track.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       dragging = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
@@ -117,7 +118,7 @@
     window.addEventListener('pointermove', e => {
       if (!dragging) return;
       const dx = e.clientX - startX;
-      if (Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
+      if (Math.abs(dx) > 5) { moved = true; userMoved = true; track.classList.add('is-dragging'); }
       if (moved) track.scrollLeft = startScroll - dx;
     });
     const endDrag = () => {
@@ -130,6 +131,50 @@
     track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
     track.addEventListener('dragstart', e => e.preventDefault());
     update();
+
+    // Avanza solo una tarjeta mientras se ve. Si la persona scrollea el carrusel, queda quieto.
+    const carousel = track.closest('.product-carousel');
+    let autoTimer = 0;
+    let holding = false;
+    let ignoreScroll = false;
+    let ignoreTimer = 0;
+    const stopAuto = () => { clearInterval(autoTimer); autoTimer = 0; };
+    const stopForUser = () => { userMoved = true; stopAuto(); };
+    const stepAuto = () => {
+      if (document.hidden || userMoved || holding || maxScroll() <= 4) return;
+      ignoreScroll = true;
+      clearTimeout(ignoreTimer);
+      ignoreTimer = setTimeout(() => { ignoreScroll = false; }, 900);
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      goTo(atEnd ? 0 : currentIndex() + 1);
+    };
+    const startAuto = () => {
+      if (autoTimer || reducedMotion || holding || userMoved) return;
+      autoTimer = setInterval(stepAuto, 3200);
+    };
+    const holdAuto = () => { holding = true; stopAuto(); };
+    const releaseAuto = () => { holding = false; if (!userMoved) startAuto(); };
+    track.addEventListener('scroll', () => {
+      if (userMoved) return;
+      if (ignoreScroll) {
+        clearTimeout(ignoreTimer);
+        ignoreTimer = setTimeout(() => { ignoreScroll = false; }, 900);
+        return;
+      }
+      stopForUser();
+    }, { passive: true });
+    track.addEventListener('wheel', stopForUser, { passive: true });
+    track.addEventListener('touchmove', stopForUser, { passive: true });
+    document.querySelectorAll('.carousel-btn').forEach(btn => btn.addEventListener('click', stopForUser));
+    track.addEventListener('pointerdown', holdAuto);
+    window.addEventListener('pointerup', () => { if (holding) releaseAuto(); });
+    window.addEventListener('pointercancel', () => { if (holding) releaseAuto(); });
+    document.addEventListener('visibilitychange', () => { document.hidden ? stopAuto() : startAuto(); });
+    if ('IntersectionObserver' in window && carousel) {
+      new IntersectionObserver(entries => {
+        entries.some(entry => entry.isIntersecting) ? startAuto() : stopAuto();
+      }, { threshold: 0.12 }).observe(carousel);
+    } else startAuto();
   }
 
   // Links internos (#ancla): scroll por JS, sin navegación.
