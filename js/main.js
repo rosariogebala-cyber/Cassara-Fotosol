@@ -214,16 +214,21 @@
     });
   }
 
-  // Diferir el MP4 fuera de pantalla; conservar autoplay mudo al acercarse,
-  // control de sonido y pausa al salir. Respetar movimiento reducido.
+  // Diferir el MP4 hasta acercarse; autoplay mudo en loop continuo.
+  // Respetar movimiento reducido.
   if (campaignVideo) {
     let videoStarted = false;
+    campaignVideo.loop = true;
+    campaignVideo.setAttribute('loop', '');
     const applyPoster = () => {
       const poster = campaignVideo.dataset.poster;
       if (poster && !campaignVideo.getAttribute('poster')) campaignVideo.setAttribute('poster', poster);
     };
     const loadCampaign = () => {
-      if (videoStarted) return;
+      if (videoStarted) {
+        if (!reducedMotion && campaignVideo.paused) campaignVideo.play().catch(() => {});
+        return;
+      }
       videoStarted = true;
       applyPoster();
       const src = campaignVideo.dataset.src;
@@ -245,10 +250,7 @@
     if ('IntersectionObserver' in window) {
       const campaignObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
-          if (!entry.isIntersecting) {
-            if (videoStarted) campaignVideo.pause();
-            return;
-          }
+          if (!entry.isIntersecting) return;
           applyPoster();
           if (!reducedMotion) loadCampaign();
         });
@@ -288,10 +290,21 @@
   if (reducedMotion || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-  intro.from('.hero-topline > *', { opacity: 0, y: 12, duration: .5, stagger: .08 })
-    .from('.hero-headline > *', { opacity: 0, y: 24, duration: .7, stagger: .1 }, '-=.2')
-    .from('.hero-bottom > *, .hero-benefit', { opacity: 0, y: 14, duration: .4, stagger: .06 }, '-=.2');
+  // Intro del hero: fromTo + failsafe. gsap.from deja opacity 0 si el ticker no corre
+  // (p. ej. pestaña en background) o si anima nodos con display:none (.hero-topline en mobile).
+  const heroIntroTargets = '.hero-topline > *, .hero-headline > *, .hero-benefit';
+  const clearHeroIntro = () => gsap.set(heroIntroTargets, { clearProps: 'opacity,transform,visibility' });
+  const intro = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: clearHeroIntro });
+  const toplineBits = gsap.utils.toArray('.hero-topline > *').filter(el => {
+    const box = el.closest('.hero-topline');
+    return box && getComputedStyle(box).display !== 'none';
+  });
+  if (toplineBits.length) {
+    intro.fromTo(toplineBits, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .5, stagger: .08 });
+  }
+  intro.fromTo('.hero-headline > *', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .7, stagger: .1 }, toplineBits.length ? '-=.2' : 0)
+    .fromTo('.hero-benefit', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: .4, stagger: .06 }, '-=.2');
+  setTimeout(clearHeroIntro, 1600);
 
   gsap.from('.spotlight-bottle-wrap', { opacity: 0, scale: .85, rotate: -6, duration: 1.1, ease: 'back.out(1.4)', scrollTrigger: { trigger: '.spotlight-stage', start: 'top 80%', once: true } });
   gsap.from('.spotlight-ingredient', { opacity: 0, y: 12, stagger: .06, duration: .45, ease: 'power2.out', scrollTrigger: { trigger: '.spotlight-ingredients', start: 'top 85%', once: true } });
