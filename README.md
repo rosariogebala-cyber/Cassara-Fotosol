@@ -41,7 +41,7 @@ Los textos salen de la gráfica y de la landing anterior; `index.html` quedó in
 - CSS limpio: se quitaron ~200 reglas de secciones que ya no existen (67 KB → 40 KB), sin cambios visuales.
 
 ## SEO, redes y analítica
-- **Metadatos** (`index.html` → `<head>`): título, descripción, canonical, robots, Open Graph y X/Twitter con `images/og/fotosol-og.jpg` (1200×630).
+- **Metadatos** (`index.html` → `<head>`): título, descripción, canonical, robots, Open Graph y X/Twitter con `images/og/fotosol-preview.jpg` (1200×630).
 - **Datos estructurados** (JSON-LD, schema.org): Organization (Laboratorio Cassará), WebSite, WebPage y la lista de los 6 productos.
 - **Íconos**: `favicon.ico`, `icons/` y `site.webmanifest`.
 - **Buscadores**: `robots.txt` y `sitemap.xml` (con imágenes).
