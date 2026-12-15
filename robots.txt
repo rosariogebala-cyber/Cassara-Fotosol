@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /dashboard/
 
-Sitemap: https://rosariogebala-cyber.github.io/Cassara-Fotosol/sitemap.xml
+Sitemap: https://fotosol.com.ar/sitemap.xml
